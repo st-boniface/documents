@@ -2,6 +2,8 @@
 
 A local-first catalog for receipts, warranties, manuals, contracts, and other household files.
 
+![Household Documents in the browser](docs/preview.jpg)
+
 ## MVP contract
 
 - Import a file with the system document picker.
@@ -17,8 +19,18 @@ A local-first catalog for receipts, warranties, manuals, contracts, and other ho
 
 The web preview can exercise the catalog and picker, but browser-selected local-file URLs are temporary and cannot provide the same durable managed-file guarantee as native app document storage. The UI states this limitation rather than pretending web parity.
 
-## Local checks
+## Links with other apps
+
+Opened by other apps:
+
+- `documents://add?source=<inventory or maintenance>&sourceId=<id>&label=<name>` starts a document record for an item of Household Inventory or Home Maintenance.
+
+Ids stay references: the app that an item comes from keeps owning it. The links work between installed phone apps. In a browser they do nothing yet (moritzbrantner/example-apps#61).
+
+## Development
 
 ```sh
-bun run verify
+bun install
+bun run start   # Expo development server
+bun run verify  # tests, type check and web build
 ```
