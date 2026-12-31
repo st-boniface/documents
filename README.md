@@ -25,7 +25,7 @@ Opened by other apps:
 
 - `documents://add?source=<inventory or maintenance>&sourceId=<id>&label=<name>` starts a document record for an item of Household Inventory or Home Maintenance.
 
-Ids stay references: the app that an item comes from keeps owning it. The links work between installed phone apps. In a browser they do nothing yet (moritzbrantner/example-apps#61).
+Ids stay references: the app that an item comes from keeps owning it. In a browser the same links lead to the web versions, for example `documents://` to `https://st-boniface.github.io/documents/#`. What follows the `#` stays in the browser.
 
 ## Development
 
