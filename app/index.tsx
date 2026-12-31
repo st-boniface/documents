@@ -24,6 +24,7 @@ import {
   type DocumentSource,
   type HouseholdDocument,
 } from '../lib/documents';
+import { useAppLinks } from '../platform/use-app-links';
 
 const STORAGE_KEY = '@example-apps/documents/list-v1';
 const CATEGORIES = ['Receipt', 'Warranty', 'Manual', 'Contract', 'Other'] as const;
@@ -87,21 +88,13 @@ export default function DocumentsApp() {
     return () => clearTimeout(timer);
   }, [documents, hydrated]);
 
-  useEffect(() => {
-    const handleUrl = (url: string) => {
-      const nextSource = parseDocumentAddHandoff(url);
-      if (!nextSource) return;
-      setSource(nextSource);
-      setTitle((current) => current || `${nextSource.label} document`);
-      setMessage(`Ready to attach a document to ${nextSource.label}.`);
-    };
-
-    void Linking.getInitialURL().then((url) => {
-      if (url) handleUrl(url);
-    });
-    const subscription = Linking.addEventListener('url', ({ url }) => handleUrl(url));
-    return () => subscription.remove();
-  }, []);
+  useAppLinks('documents', (url) => {
+    const nextSource = parseDocumentAddHandoff(url);
+    if (!nextSource) return;
+    setSource(nextSource);
+    setTitle((current) => current || `${nextSource.label} document`);
+    setMessage(`Ready to attach a document to ${nextSource.label}.`);
+  });
 
   const visibleDocuments = useMemo(() => {
     const normalized = query.trim().toLowerCase();
